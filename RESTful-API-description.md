@@ -60,7 +60,8 @@ A really short version of an overview for the RESTful Web API could be:
 
 ---
 
-:pencil2: *Write your description here*
+:pencil2: The StudentManager Web API allows administrative personnel of learning institutions functionalities to manage the students and their personal information, along with the grades they achieved in the courses. A picture will also be saved for each student, to allow identification for exams and other activities. All the courses provided by the institution will be saved in the database, along with the professor, the course code and the granted credits. Each student will be associated with any courses they have passed, and information about the date and the grade will be collected. The API is strictly aimed to the administration office, and allows any operation on the students to be performed, course management will be left outside the scope of this API. Employees of the administration office will need a username and a password to access the API, since it gives access to sensitive information. Security clearance and access will be provided by the appropriate entity in the university.
+The API could be part of the whole administration environment of a University: teachers and room bookings could also be managed through the system using any other technology. Courses could also be managed by a third party, and accessed by the StudentManager server, so they probably wouldn't reside in the same database. Many software tools could be connected to this system, one example is automatically printing the ID cards for new students when they are first registered.
 
 ---
 
@@ -89,7 +90,9 @@ This section is important because it outlines the concepts that you will later i
 
 ---
 
-:pencil2: *Write your text here and draw the diagram*
+:pencil2: The API allows the administration office to store and update information about students and their academic progress. The system contains all the students. Every student has a name, surname, date of birth, social security number and profile picture. All these attributes are mandatory. All the courses offered by the university are stored in the database, with their name, code, teacher and ECTS. All these attributes are mandatory. Students can be associated to any number of exams through their grade recognition (??? NAME TO CHOOSE ???). Each grade recognition will store the passing grade and the date of the accomplishment.
+
+*** INCLUDE DIAGRAM ***
 
 ---
 
@@ -107,8 +110,11 @@ Describe at least one client and one service that could use your Web API. You mu
 
 ---
 
-:pencil2: *Write your text here*
+:pencil2: One client that could use the API would be a web application that gives access to the stored data, and allows the user to read it, modify it and insert new data. The user could navigate through the database and access information about any of the stored entities, following the links to the associated ones. For example, the user could access one student's details when clicking on their name from the list of all students, and could then view the list of all the exams they passed and from there access the course details. The API allows the user to access any of the stored anetities at any times, edit the stored data, delete stored entities, or insert new ones.
 
+One service that could use the API would be an automated ID card printer. Polling the list of students from the API at certain intervals, the service would recognize which students were added to the system since the last check. The service would then retrieve the details of each student and their profile picture through the API. ONce the information has been collected, the service would compose the image of the ID Card with the picture, name and surname, and send it to the appropriate device to be printed on a plastic card that will be issued to the student.
+
+---
 
 
 ## Related work
@@ -137,8 +143,8 @@ The purpose of this task is to get more familiar with what an API is. This will 
 ## Resources allocation
 |**Task** | **Student**|**Estimated time**|
 |:------: |:----------:|:----------------:|
-|||| 
-|||| 
+|Repo and Wiki setup|Lorenzo Medici|0.5h| 
+|Writing the description|Lorenzo Medici|1h| 
 |||| 
 |||| 
 |||| 
