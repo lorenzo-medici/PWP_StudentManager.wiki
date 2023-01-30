@@ -90,9 +90,9 @@ This section is important because it outlines the concepts that you will later i
 
 ---
 
-:pencil2: The API allows the administration office to store and update information about students and their academic progress. The system contains all the students. Every student has a name, surname, date of birth, social security number and profile picture. All these attributes are mandatory. All the courses offered by the university are stored in the database, with their name, code, teacher and ECTS. All these attributes are mandatory. Students can be associated to any number of exams through their grade recognition (??? NAME TO CHOOSE ???). Each grade recognition will store the passing grade and the date of the accomplishment.
+:pencil2: The API allows the administration office to store and update information about students and their academic progress. The system contains all the students. Every student has a name, surname, date of birth, social security number and profile picture. All these attributes are mandatory. All the courses offered by the university are stored in the database, with their name, code, teacher and ECTS. All these attributes are mandatory. Students can be associated to any number of exams through asn assessment. Each assessment will store the passing grade and the date of the accomplishment. Each student will have zero or more grades, and each course will have zero or more students that have passed it.
 
-*** INCLUDE DIAGRAM ***
+![Diagram of concepts](./uploads/DL1/Concepts_Diagram.png)
 
 ---
 
