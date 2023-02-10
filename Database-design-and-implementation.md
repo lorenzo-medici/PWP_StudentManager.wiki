@@ -78,13 +78,14 @@ For this section you can use a visual tool to generate a diagram. Be sure that t
 ---
 
 :pencil2: *The table can have the following structure*
+b 
 
 |**Name** | **Type**|**Restrictions**|**Description**|**Characteristics** | **Links**|
 |:------: |:-------:|:--------------:|:-------------:|:-----------------: |:--------:|
 |Name of the attribute|Attribute type|Values that the type can take|Description of the attribute|Uniquenes, default...| keys and foreign keys|
-||||||| 
-||||||| 
-||||||| 
+|student_id|integer|not null||unique|primary key| 
+|first_name|varchar(64)|not null|||| 
+|last_name|varchar(64|not null|||| 
 
 :pencil2: *Do not forget to include a diagram presenting the relations*
 
