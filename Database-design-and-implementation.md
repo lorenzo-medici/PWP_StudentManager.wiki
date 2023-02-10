@@ -84,11 +84,23 @@ b
 |**Name** | **Type**|**Restrictions**|**Description**|**Characteristics** | **Links**|
 |:------: |:-------:|:--------------:|:-------------:|:-----------------: |:--------:|
 |Name of the attribute|Attribute type|Values that the type can take|Description of the attribute|Uniquenes, default...| keys and foreign keys|
-|student_id|integer|not null||unique|primary key| 
-|first_name|varchar(64)|not null|||| 
-|last_name|varchar(64|not null||||
-|date_of_birth|date|not null||||
-|ssn|varchar(11)|not null|social security number|| 
+|student_id|integer|||unique,not null|primary key| 
+|first_name|varchar(64)|||not null|| 
+|last_name|varchar(64)|||not null||
+|date_of_birth|date|||not null||
+|ssn|varchar(11)||social security number|not null||
+
+<strong> Assesment table </strong>
+|**Name** | **Type**|**Restrictions**|**Description**|**Characteristics** | **Links**|
+|:------: |:-------:|:--------------:|:-------------:|:-----------------: |:--------:|
+|Name of the attribute|Attribute type|Values that the type can take|Description of the attribute|Uniquenes, default...| keys and foreign keys|
+|course_id|integer|||not null|primary key, Foreing key(Course)| 
+|student_id|integer|||not null|primary key, foreing key(student)| 
+|grade|integer|0<=grade<=5||not null||
+|date|date||date in which the exam was taken|not null||
+
+
+
 
 :pencil2: *Do not forget to include a diagram presenting the relations*
 
