@@ -79,8 +79,14 @@ The code of the course is expected to be an alpha numeric value  where as the EC
 
 ---
 
-:pencil2: *The table can have the following structure*
-b 
+:pencil2: The database consists of 3 tables :
+Student : It has the columns such as student_id,first_name,last_name,date_of_birth and SSN. student_id would be the primary key in the context of this table.Since it is a primary key it would by default not store any null or duplicate values.The student_id would also be a auto incremented field in the database. The student_id would also act as a foreign key in the Assessment table(to be explained below).
+
+Assessment: The assessment would have columns such as course_id which would ,student_id grade and date The grade of the student would be between the range 0 to 5. If the student would fail the course or be absent for the submissions to the extent of not meeting the evaluation crtiteria,they would be graded 0. The grade 0 would signify that the student has failed the course.
+
+Course: The course table consits of the course_id coulmn acting as the primary key which would be referenced in the Assesment table. It contains the information regarding the title, teacher who would take the course. The code of the course is expected to be an alpha numeric value where as the ECTS would accept .
+
+The overview of database can be summarized as a single student who can have multiple assessments for multiple courses.
 
 <strong> Student table </strong>
 |**Name** | **Type**|**Restrictions**|**Description**|**Characteristics** | **Links**|
