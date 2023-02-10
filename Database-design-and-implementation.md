@@ -105,7 +105,7 @@ b
 |teacher|varchar(255)|||not null||
 |date|date||date in which the exam was taken|not null||
 |ects|integer|ects>0||not null||
-|code|integer|||not null, unique||
+|code|varchar(12)||Code that contains information about the course|not null, unique||
 
 
 
