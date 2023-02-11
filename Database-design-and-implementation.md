@@ -54,39 +54,37 @@ You can get a maximum of 5 points after completing this section. More detailed e
 </summary>
 
 <bloquote>
-The database consists of 3 tables :
+Describe your database. The documentation must include:
+<ul>
+<li>A name and a short description of each database model. Describe in one or two sentences what the model represents.</li>
+<li>An enumeration of the attributes (columns) of each model. Each attribute must include:
+	<ul>
+		<li>Its type and restrictions (values that can take)</li>
+		<li>A short description of the attribute whenever the name is not explicit enough. E.g. If you are describing the users of a "forum", it is not necessary to explain the attributes "name", "surname" or "address" </li>because their meanings are obvious.
+		<li>Characteristics of this attribute (e.g. if it is unique, if it contains default values)</li>
+	</ul>
+</li>
+<li>Connection with other models (primary keys and foreign keys)</li>
+<li>Other keys</li>
+</ul>
+You can use the table skeleton provided below
 
-Student :
-It has the columns such as student_id,first_name,last_name,date_of_birth and SSN.
-student_id would be the primary key in the context of this table.Since it is a primary key it would by default not store any null or duplicate values.The student_id would also be a auto incremented field in the database.
-The student_id would also act as a foreign key in the Assessment table(to be explained below).
+For this section you can use a visual tool to generate a diagram. Be sure that the digram contains all the information provided in the models. Some tools you can use include: <a href="https://www.dbdesigner.net/">https://dbdesigner.net/</a>, <a href="https://www.lucidchart.com/pages/tour/ER_diagram_tool">https://www.lucidchart.com/pages/tour/ER_diagram_tool</a>, <a href="https://dbdiffo.com/">https://dbdiffo.com/</a>
 
-Assessment:
-The assessment would have columns such as course_id which would ,student_id grade and date 
-The grade of the student would be between the range 0 to 5.
-If the student would fail the course or be absent for the submissions to the extent of not meeting the evaluation crtiteria,they would be graded 0.
-The grade 0 would signify that the student has failed the course.
-
-Course:
-The course table consits of the course_id coulmn acting as the primary key which would be referenced in the Assesment table. 
-It contains the information regarding the title, teacher who would take the course.
-The code of the course is expected to be an alpha numeric value  where as the ECTS would accept .
-
- The overview of database can be summarized as a single student who can have multiple assessments for multiple courses.
 </bloquote>
-
 </details>
 
 ---
 
-:pencil2: The database consists of 3 tables :
-Student : It has the columns such as student_id,first_name,last_name,date_of_birth and SSN. student_id would be the primary key in the context of this table.Since it is a primary key it would by default not store any null or duplicate values.The student_id would also be a auto incremented field in the database. The student_id would also act as a foreign key in the Assessment table(to be explained below).
+:pencil2:
+The database consists of 3 tables:  
+Student: represents a student enrolled at the institution. It holds the columns student_id, first_name, last_name, date_of_birth and ssn. Student_id is the primary key of the table. Since it is a primary key, it will not store any null or duplicate values. Student_id would also be an auto-incremented field in the database. The student_id would also act as a foreign key in the Assessment table described below. The Social Security Number is held in Finnish format, and should be valid for the date_of_birth inserted.
 
-Assessment: The assessment would have columns such as course_id which would ,student_id grade and date The grade of the student would be between the range 0 to 5. If the student would fail the course or be absent for the submissions to the extent of not meeting the evaluation crtiteria,they would be graded 0. The grade 0 would signify that the student has failed the course.
+Assessment: represents the grade that a student has achieved for a specific course. It holds the columns course_id, student_id, grade and date The grade of the student would be between the range 0 to 5. If the student would fail the course or be absent for the submissions to the extent of not meeting the evaluation criteria, they would be graded 0. For obvious reasons, the date has to be at most the day of the insertion. Furthermore, there can only be one pairing between a given student and a given course.
 
-Course: The course table consits of the course_id coulmn acting as the primary key which would be referenced in the Assesment table. It contains the information regarding the title, teacher who would take the course. The code of the course is expected to be an alpha numeric value where as the ECTS would accept .
+Course: represents a course offered by the institution, with all its identifying information. It holds the columns course_id, title, teacher, code and ects. Course_id is the primary key of the table, referenced in the Assessment table. The code of the course is expected to be a unique alphanumeric value, whereas the ects field would accept values greater than 0.
 
-The overview of database can be summarized as a single student who can have multiple assessments for multiple courses.
+The database stores a collection of students, a collection of grades, and a collection of assessments linking students and courses. Each assessment represents the grade a student has achieved in the related course
 
 <strong> Student table </strong>
 |**Name** | **Type**|**Restrictions**|**Description**|**Characteristics** | **Links**|
@@ -97,23 +95,23 @@ The overview of database can be summarized as a single student who can have mult
 |date_of_birth|date|it has to be before today's date||not null||
 |ssn|varchar(11)|has to be valid for the given date of birth|social security number|not null||
 
-<strong> Assesment table </strong>
+<strong> Assessment table </strong>
 |**Name** | **Type**|**Restrictions**|**Description**|**Characteristics** | **Links**|
 |:------: |:-------:|:--------------:|:-------------:|:-----------------: |:--------:|
-|course_id|integer|||not null, autogenerate|primary key, Foreing key(Course)| 
-|student_id|integer|||not null|primary key, foreing key(student)| 
+|course_id|integer|||not null|primary key, foreign key(Course)| 
+|student_id|integer|||not null|primary key, foreign key(Student)| 
 |grade|integer|0<=grade<=5||not null||
 |date|date|date is at most today|date in which the exam was taken|not null||
 
 <strong> Course table </strong>
 |**Name** | **Type**|**Restrictions**|**Description**|**Characteristics** | **Links**|
 |:------: |:-------:|:--------------:|:-------------:|:-----------------: |:--------:|
-|course_id|integer|||not null|primary key| 
+|course_id|integer|||not null, autogenerated|primary key| 
 |title|varchar(255)|||not null|| 
 |teacher|varchar(255)|||not null||
-|date|date||date in which the exam was taken|not null||
-|ects|integer|ects>0||not null||
 |code|varchar(12)||Code that contains information about the course|not null, unique||
+|ects|integer|ects>0||not null||
+
 
 
 
@@ -160,8 +158,8 @@ The overview of database can be summarized as a single student who can have mult
 ## Resources allocation 
 |**Task** | **Student**|**Estimated time**|
 |:------: |:----------:|:----------------:|
-|||| 
-|||| 
+|Meeting and diagram|All|1.5h| 
+|Models implementation and testing|Lorenzo Medici|2h| 
 |||| 
 |||| 
 |||| 
