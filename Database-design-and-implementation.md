@@ -160,6 +160,6 @@ The database stores a collection of students, a collection of grades, and a coll
 |:------: |:----------:|:----------------:|
 |Meeting and diagram|All|1.5h| 
 |Models implementation and testing|Lorenzo Medici|2h| 
-|||| 
-|||| 
+|Documentation|Alessandro Nardi|45 min| 
+|Documentation|Pranav Bahulekar|45 min| 
 |||| 
