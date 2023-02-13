@@ -85,6 +85,7 @@ Assessment: represents the grade that a student has achieved for a specific cour
 Course: represents a course offered by the institution, with all its identifying information. It holds the columns course_id, title, teacher, code and ects. Course_id is the primary key of the table, referenced in the Assessment table. The code of the course is expected to be a unique alphanumeric value, whereas the ects field would accept values greater than 0.
 
 The database stores a collection of students, a collection of grades, and a collection of assessments linking students and courses. Each assessment represents the grade a student has achieved in the related course
+![PWP DB Class Diagram drawio (1)](https://user-images.githubusercontent.com/64101118/218510523-e662fa3e-7032-450a-9f8f-7827d3478ee1.png)
 
 <strong> Student table </strong>
 |**Name** | **Type**|**Restrictions**|**Description**|**Characteristics** | **Links**|
