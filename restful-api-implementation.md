@@ -54,10 +54,14 @@ A list of all resourcess. Each resource should include its URL, a short descript
 
 :pencil2: *List your resources here. You can use the table below for listing resources. You can also list unimplemented resources if you think they are worth mentioning*
 
-|  Resource name       | Resource url | Resource description | Supported Methods    | Implemented |
-|:-------------------: |:------------:|:--------------------:|:--------------------:|:-----------:|
-|Resource Name 1       |              |                      |                      |             |
-|Resource Name 2       |              |                      |                      |             |
+|    Resource name     |                                                                         Resource url                                                                          |               Resource description                | Supported Methods |     Implemented      |
+|:--------------------:|:-------------------------------------------------------------------------------------------------------------------------------------------------------------:|:-------------------------------------------------:|:-----------------:|:--------------------:|
+|  StudentColletcion   |                                                                        /api/students/                                                                         |    All the students enrolled at the University    |     GET, POST     |  StudentCollection   |
+|     StudentItem      |                                                             /api/students/\<student:student_ssn>                                                              |     A single student, identified by their SSN     | GET, PUT, DELETE  |     StudentItem      |
+|   CourseCollection   |                                                                         /api/courses/                                                                         |     All the courses offered by the University     |     GET, POST     |   CourseCollection   |
+|      CourseItem      |                                                              /api/courses/\<course:course_code>/                                                              |      A single course, identified by its code      | GET, PUT, DELETE  |      CourseItem      |
+| AssessmentCollection |                             /api/students/\<student:student_ssn>/assessments/<br/>/api/courses/\<course:course_code>/assessments/                             | All the assessments for a given student or course |     GET, POST     | AssessmentCollection |
+|    AssessmentItem    | /api/students/\<student:student_ssn>/assessments/\<assessment:assessment_id>/<br/>/api/courses/\<course:course_code>/assessments/\<assessment:assessment_id>/ | A single assessment of a given student or course  | GET, PUT, DELETE  |    AssessmentItem    |
 
 ---
 
@@ -85,7 +89,6 @@ A list of all resourcess. Each resource should include its URL, a short descript
 	</li>
 </ol>
 <em>Do not forget to include in the <a href="doc/README.md">README.md</a> file which is the path to access to your application remotely.</em>
-
 <strong>NOTE: Your code MUST be clearly documented. </strong>For each public method/function you must provide: a short description of the method, input parameters, output parameters, exceptions (when the application can fail and how to handle such fail). 
 &nbsp;<strong>In addition should be clear which is the code you have implemented yourself and which is the code that you have borrowed from other sources. Always provide a link to the original source. This includes links to the course material.</strong>
 </bloquote>
@@ -123,9 +126,7 @@ A list of all resourcess. Each resource should include its URL, a short descript
 	</li>
 </ol>
 Do not forget to include in the <a href="doc/README.md">README.md</a> the instructions on how to run your tests. Discuss briefly which were the main errors that you detected thanks to the functional testing.
-
 Remember that you MUST implement a functional testing suite. A detailed description of the input / output in the a REST client plugin.
-
 In this section it is your responsibility that your API handles requests correctly. All of the supported methods for each resource should work. You also need to show that invalid requests are properly handled, and that the response codes are correct in each situation.
 </bloquote>
 
@@ -151,7 +152,11 @@ Explain briefly how your API meets REST principles. Focus specially in these thr
 
 ---
 
-:pencil2: *Write your text here*
+:pencil2: Our API meets the following REST principles:
+ - Addressability: each resource can be reached through a URL that uniquely points to it. For example, when using the GET method `/api/students/010100A4554` will yield the student with the corresponding SSN and no other; `/api/course/course1` will only yield the course with the given code. Both these example URLs will point to the corresponding resource as long as it exists, once it is deleted they will no longer point to any valid resource.
+ - Uniform interface: all the resources we defined use the HTTP methods in the standard way, GET returns the resource (or list of resources when called on a collection), DELETE removes the resource, PUT updates the existing resource, and POST adds a new resource to the collection it is called on. This allows any new developer to interact with the API in a standard way, without having to get into newmethod semantics.
+ - Statelessness: all operations performed by the server are based strictly on the incoming request and on the model data stored at the time, we never store or access information about the client in order to complete the request, so the response will be the same (barring side-effects for DELETE/POST/PUT requests) for a new client or for a client that has already sent many requests. Furthermore, we don't make use of the concept of session for any purpose. Finally, authentication is not login-based, but makes use of tokens embedded in the request's header, and don't take into consideration information such as the user's IP address or the number of past exchanges.
+    
 
 ---
 
@@ -236,9 +241,9 @@ Explain your authentication scheme here. Describe the authentication requirement
 ---
 
 ## Resources allocation
-|**Task** | **Student**|**Estimated time**|
-|:------: |:----------:|:----------------:|
-|||| 
+| **Task** | **Student** | **Estimated time** |
+|:--------:|:-----------:|:------------------:|
+| Meeting  |     all     |         1h         | 
 |||| 
 |||| 
 |||| 
