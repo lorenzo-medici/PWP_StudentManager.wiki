@@ -60,8 +60,9 @@ A list of all resourcess. Each resource should include its URL, a short descript
 |     StudentItem      |                                                             /api/students/\<student:student>                                                              |     A single student, identified by the student_id attribute     | GET, PUT, DELETE  |     StudentItem      |
 |   CourseCollection   |                                                                         /api/courses/                                                                         |     All the courses offered by the University     |     GET, POST     |   CourseCollection   |
 |      CourseItem      |                                                              /api/courses/\<course:course>/                                                              |      A single course, identified by the course_id attribute      | GET, PUT, DELETE  |      CourseItem      |
-| AssessmentCollection |                             /api/students/\<student:student>/assessments/<br/>/api/courses/\<course:course>/assessments/                             | All the assessments for a given student or course |     GET, POST     | AssessmentCollection |
-|    AssessmentItem    | /api/students/\<student:student>/assessments/\<assessment:assessment>/<br/>/api/courses/\<course:course>/assessments/\<assessment:assessment>/ | A single assessment of a given student or course  | GET, PUT, DELETE  |    AssessmentItem    |
+| StudentAssessmentCollection, CourseAssessmentCollection |                             /api/students/\<student:student>/assessments/<br/>/api/courses/\<course:course>/assessments/                             | All the assessments for a given student or course |     GET, POST     | AssessmentCollection |
+| AssessmentCollection |                             /api/assessments/                             | Saving a new assessment |     POST     | AssessmentCollection |
+|    StudentAssessmentItem, CourseAssessmentItem    | /api/students/\<student:student>/assessments/\<assessment:assessment>/<br/>/api/courses/\<course:course>/assessments/\<assessment:assessment>/ | A single assessment of a given student or course  | GET, PUT, DELETE  |    AssessmentItem    |
 
 ---
 
@@ -271,7 +272,7 @@ Since the admin keys would be more powerful and sensitive, such methods of distr
 | **Task** | **Student** | **Estimated time** |
 |:--------:|:-----------:|:------------------:|
 | Meetings  |     all     |         2h         | 
-|||| 
+|Implementing Assessment Resource|Daniel Szabo| 6h| 
 |||| 
 |||| 
 
