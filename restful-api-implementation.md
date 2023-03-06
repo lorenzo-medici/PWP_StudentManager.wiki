@@ -246,13 +246,10 @@ Assessment schema:
 The current implementation of cache does not have an expiration time because we hardly anticipate that the resources will be modified frequently. However to ensure the integrity of values stored in cache, we update the cache on every post,put and delete of a resource. To maintain cache consistency, we use the _clear_cache() method in the collection classes. This method is triggered whenever a new course or student is added to the database or when changes are made to the existing data. Specifically, the method relies on the delete() or delete_many() function of the cache module to remove the cached results for the current resource.
 In case of the assessments collection,the caching is implemented using the cache.cached decorator with a custom make_cache_key function that generates a unique cache key based on the request's path. The clear_cache function is used to clear all cache entries related to an assessment whenever it is modified (i.e., when a new assessment is added or an existing assessment is edited). This function removes the cache entries for the following endpoints:
 
-Assessment's view
-Course's assessments view
-Student's assessments view
-Course's and student's view (since assessments are included in serialize()).
-
-
-In conclusion, caching can be an effective way to optimise resource access and improve response times by reducing database queries. However, it is essential to ensure that the cache is cleared or invalidated when the data changes to avoid serving outdated or incorrect data to the consumers.
+- Assessment's view
+- Course's assessments view
+- Student's assessments view
+- Course's and student's view (since assessments are included in serialize()).
 
 ---
 
@@ -288,6 +285,7 @@ Since the admin keys would be more powerful and sensitive, such methods of distr
 |     Fixing Project Structure     | Lorenzo Medici |         1h         | 
 |         Wiki and README          | Lorenzo Medici |         1h         |
 |  Coverage, Pylint, code quality  | Lorenzo Medici |         2h         |
+|     Caching, Authentication      | Lorenzo Medici |         2h         |
 |     Caching, Authentication      | Lorenzo Medici |         2h         |
 
 
