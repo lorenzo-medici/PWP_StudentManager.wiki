@@ -188,8 +188,7 @@ Write a short rationale of how URL converters are used, including your thoughts 
 
 :pencil2: URL Converters are used in our API for the Student and Course resources. Both students and courses are converted based on their respective id, used as primary key in the database. We chose to use converters because they simplify the application code of the Resource classes, and handle the boilerplate code that would be repeated for each request.
 
-We couldn't use URL Converters for the Assessment resources, because they can be accessed by two different endpoints.
-Since assessments can be identified exclusively by their properties, the `to_python` method would be perfectly usable, but the `to_url` method wouldn't be able to decide whether to return the URL for the assessment as viewed from a Student resource, or from a Course resource. It could be argued that Assessments would probably be assigned to Students rather than to Courses, so the default choice could be to make `to_url` return `/api/students/<student:student>/assessments/<course:course>/`, but the opposite argument could be made as well. In our case we identify each assessment by the pair `(student_id, course_id)` to retrieve it from the database, and generate the `Location` header by returning `/api/courses/<course:course>/assessments/<student:student>/` when POSTing to AssessmentCollection.
+We couldn't use URL Converters for the Assessment resources, because they are uniquely identified by two different fields in the URL: `student_id` and `course_id`. Once the Student and Course are converted by their respective URLConverters, the desired Assessment can be retrieved. The URL for an Assessment is the URL for the CourseAssessmentItem resource `/api/courses/<course_id>/assessments/<student_id>/`
 
 ---
 
