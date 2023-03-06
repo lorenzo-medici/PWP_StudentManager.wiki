@@ -286,6 +286,7 @@ Since the admin keys would be more powerful and sensitive, such methods of distr
 |         Wiki and README          | Lorenzo Medici |         1h         |
 |  Coverage, Pylint, code quality  | Lorenzo Medici |         2h         |
 |     Caching, Authentication      | Lorenzo Medici |         2h         |
-|     Caching, Cache description   | Pranav         |         2h         | 
+| Course collection Implementation | Pranav         |         5h         | 
+| Student Collection Implementation| Alessandro     |         5h         | 
 
 
