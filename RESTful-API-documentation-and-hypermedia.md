@@ -62,7 +62,17 @@ Include a state diagram of your application, with all the application states. Ea
 
 ---
 
-:pencil2: *Draw here your state machine diagram*
+:pencil2: 
+![Hypermedia](https://user-images.githubusercontent.com/67294212/226875660-d7477f66-942c-40b4-b26a-f3dcf8780878.png)
+
+The relations can be split into two main branches, the one that follows the Students and their Assessments, and the one that follows The Courses and their Assessments. They are almost identical in nature, so only the Student branch will be described.
+When the requested URL is the StudentCollection endpoint, a link to itself with POST method (`add-student`) will be exposed. Furthermore, any of the returned Students will carry a `self` link meant to point to their URL. When following this link, a single Student will be returned, carrying links to the collection, to the related assessments through `student-assessments`, and to itself with PUT and DELETE methods. Once the `student-assessments` link is followed, the list of the student's assessments will be provided by the StudentAssessmentCollection endpoint. This endpoint will also return links to the related Student, while each assessment will carry a `self` link to its StudentAssessmentItem URL. There, there will be links to the Assessment's Course and Student, as well as the collection, and to itself with PUT and DELETE methods.
+
+Since we have a unique endpoint for adding assessments, all entities will also return a link `assessments-all` to the AssessmentCollection endpoint. This endpoint will expose a link to itself with POST method called `add-assessment`. This endpoint is present in our API to avoid duplicated code and more convoluted application logic in StudentAssessmentCollection and CourseAssessmentCollection. When requesting a GET from AssessmentCollection, each item will carry a `self` link pointing to its related CourseAssessmentItem.
+
+To "move" between the three different branches of the API, the `students-all`, `courses-all` and `assessments-all` are used. These will point to StudentCollection, CourseCollection and AssessmentCollection respectively. The former two will point to each other, and to the latter, which will then point to both of them.
+
+
 
 ---
 
@@ -117,15 +127,23 @@ Declare your chosen mediatype, and provide your reasoning for choosing that medi
 
 ---
 
-:pencil2: <em>Write your text here </em>
+:pencil2: We implemented the Hypermedia relations using the Mason mediatype. We chose this mediatype because it was clearly presented during the lectures, and it was the only one we had experience in. It also carried all the features to easily and clearly implement the relations in our resources.
 
+In the API, some custom link-relations were needed. We then introduced a namespace as `studman`. The custom links introduced are:
+ - students-all, courses-all, assessments-all: These link point to the three main endpoints of our API, and are necessary for navigating it correctly. Since this depends on our API structure, no suitable relation in the IANA standard was found
+ - add-student, add-course, add-assessment: These links are used to expose the syntax and requirements for POST methods necessary for adding resources. Again, no IANA standard relation was found to add elements to a collection.
+ - student-assessments, course-assessments: These links point to the collection of Assessments related to a Student or a Course. Since they are very specific to our API structure, custom relations were necessary.
+ - student, course: These links point to the related student or course of any AssessmentCollection or AssessmentItem, be it in the Student or Course branch. The use of these custom links stems once more from our specific API structure 
+</br>
+Connectedness is achieved in our API by exposing links between the three main branches through students-all, courses-all and assessments-all. Then, links are exposed for moving "up and down" through each chain from the main branch collection to a specific assessment. Then, each entity will link to the AssessmentCollection endpoint. This endpoint could be the most isolated one, but points to StudentCollection, CourseCollection, and each assessment returned points to the respective CourseAssessmentItem.
+This means that no endpoint is a "sink" in our graph, all points can be reached, and all points expose outgoing links to other resources.
 
 ---
 
 ## Resources allocation
 |**Task** | **Student**|**Estimated time**|
 |:------: |:----------:|:----------------:|
-|||| 
-|||| 
+|Meeting and hypermedia diagram|All|1h| 
+|Hypermedia implementation, testing and wiki|Lorenzo Medici|2h| 
 |||| 
 |||| 
