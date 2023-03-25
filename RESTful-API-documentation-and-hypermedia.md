@@ -130,13 +130,25 @@ Declare your chosen mediatype, and provide your reasoning for choosing that medi
 :pencil2: We implemented the Hypermedia relations using the Mason mediatype. We chose this mediatype because it was clearly presented during the lectures, and it was the only one we had experience in. It also carried all the features to easily and clearly implement the relations in our resources.
 
 In the API, some custom link-relations were needed. We then introduced a namespace as `studman`. The custom links introduced are:
- - students-all, courses-all, assessments-all: These link point to the three main endpoints of our API, and are necessary for navigating it correctly. Since this depends on our API structure, no suitable relation in the IANA standard was found
- - add-student, add-course, add-assessment: These links are used to expose the syntax and requirements for POST methods necessary for adding resources. Again, no IANA standard relation was found to add elements to a collection.
- - student-assessments, course-assessments: These links point to the collection of Assessments related to a Student or a Course. Since they are very specific to our API structure, custom relations were necessary.
- - student, course: These links point to the related student or course of any AssessmentCollection or AssessmentItem, be it in the Student or Course branch. The use of these custom links stems once more from our specific API structure 
-</br>
-Connectedness is achieved in our API by exposing links between the three main branches through students-all, courses-all and assessments-all. Then, links are exposed for moving "up and down" through each chain from the main branch collection to a specific assessment. Then, each entity will link to the AssessmentCollection endpoint. This endpoint could be the most isolated one, but points to StudentCollection, CourseCollection, and each assessment returned points to the respective CourseAssessmentItem.
-This means that no endpoint is a "sink" in our graph, all points can be reached, and all points expose outgoing links to other resources.
+
+- students-all, courses-all, assessments-all: These link point to the three main endpoints of our API, and are necessary
+  for navigating it correctly. Since this depends on our API structure, no suitable relation in the IANA standard was
+  found
+- add-student, add-course, add-assessment: These links are used to expose the syntax and requirements for POST methods
+  necessary for adding resources. Again, no IANA standard relation was found to add elements to a collection.
+- student-assessments, course-assessments: These links point to the collection of Assessments related to a Student or a
+  Course. Since they are very specific to our API structure, custom relations were necessary.
+- student, course: These links point to the related student or course of any AssessmentCollection or AssessmentItem, be
+  it in the Student or Course branch. The use of these custom links stems once more from our specific API structure
+- delete: A utility link for expressing deletion of the current resource.
+  </br>
+  Connectedness is achieved in our API by exposing links between the three main branches through students-all,
+  courses-all and assessments-all. Then, links are exposed for moving "up and down" through each chain from the main
+  branch collection to a specific assessment. Then, each entity will link to the AssessmentCollection endpoint. This
+  endpoint could be the most isolated one, but points to StudentCollection, CourseCollection, and each assessment
+  returned points to the respective CourseAssessmentItem.
+  This means that no endpoint is a "sink" in our graph, all points can be reached, and all points expose outgoing links
+  to other resources.
 
 ---
 
