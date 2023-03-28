@@ -108,7 +108,7 @@ For all resources you must cover:
 ---
 
 
-:pencil2: [Link to the doc folder in our repository](https://github.com/lorenzo-medici/PWP_StudentManager/tree/main/studentmanager/doc)
+:pencil2: The documentation can be accessed at [http://localhost:5000/apidocs/](http://localhost:5000/apidocs/) once the server is running locally. <br/> The documentation files are located in the `studentmanager/doc` subfolder, [here](https://github.com/lorenzo-medici/PWP_StudentManager/tree/main/studentmanager/doc).
 
 
 ---
