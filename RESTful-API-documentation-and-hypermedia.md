@@ -63,7 +63,7 @@ Include a state diagram of your application, with all the application states. Ea
 ---
 
 :pencil2: 
-![Hypermedia](https://user-images.githubusercontent.com/67294212/226875660-d7477f66-942c-40b4-b26a-f3dcf8780878.png)
+![Hypermedia](https://user-images.githubusercontent.com/67294212/231992876-a6498b47-f0c5-4b86-a29c-264d32f7e0cb.png)
 
 The relations can be split into two main branches, the one that follows the Students and their Assessments, and the one that follows The Courses and their Assessments. They are almost identical in nature, so only the Student branch will be described.
 When the requested URL is the StudentCollection endpoint, a link to itself with POST method (`add-student`) will be exposed. Furthermore, any of the returned Students will carry a `self` link meant to point to their URL. When following this link, a single Student will be returned, carrying links to the collection, to the related assessments through `student-assessments`, and to itself with PUT and DELETE methods. Once the `student-assessments` link is followed, the list of the student's assessments will be provided by the StudentAssessmentCollection endpoint. This endpoint will also return links to the related Student, while each assessment will carry a `self` link to its StudentAssessmentItem URL. There, there will be links to the Assessment's Course and Student, as well as the collection, and to itself with PUT and DELETE methods.
