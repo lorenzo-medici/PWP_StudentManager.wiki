@@ -237,10 +237,10 @@ Provide a diagram that shows how the service communicates with other parts in th
 ---
 
 ## Resources allocation
-|**Task** | **Student**|**Estimated time**|
-|:------: |:----------:|:----------------:|
-|||| 
-|||| 
-|||| 
-|||| 
-|||| 
+|                            **Task**                             |  **Student**   | **Estimated time** |
+|:---------------------------------------------------------------:|:--------------:|:------------------:|
+|                            Meetings                             |      All       |         1h         | 
+| Implementation and documentation of ProfilePictureItem resource | Lorenzo Medici |        1.5h        | 
+|                                                                 |                |                    | 
+|                                                                 |                |                    | 
+|                                                                 |                |                    | 

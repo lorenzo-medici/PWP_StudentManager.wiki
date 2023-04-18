@@ -63,15 +63,20 @@ Include a state diagram of your application, with all the application states. Ea
 ---
 
 :pencil2: 
-![Hypermedia](https://user-images.githubusercontent.com/67294212/231992876-a6498b47-f0c5-4b86-a29c-264d32f7e0cb.png)
+![Hypermedia](https://user-images.githubusercontent.com/67294212/232844692-00560c62-721c-4aff-890a-10bc3db2bbbf.png)
 
 The relations can be split into two main branches, the one that follows the Students and their Assessments, and the one that follows The Courses and their Assessments. They are almost identical in nature, so only the Student branch will be described.
 When the requested URL is the StudentCollection endpoint, a link to itself with POST method (`add-student`) will be exposed. Furthermore, any of the returned Students will carry a `self` link meant to point to their URL. When following this link, a single Student will be returned, carrying links to the collection, to the related assessments through `student-assessments`, and to itself with PUT and DELETE methods. Once the `student-assessments` link is followed, the list of the student's assessments will be provided by the StudentAssessmentCollection endpoint. This endpoint will also return links to the related Student, while each assessment will carry a `self` link to its StudentAssessmentItem URL. There, there will be links to the Assessment's Course and Student, as well as the collection, and to itself with PUT and DELETE methods.
 
 Since we have a unique endpoint for adding assessments, all entities will also return a link `assessments-all` to the AssessmentCollection endpoint. This endpoint will expose a link to itself with POST method called `add-assessment`. This endpoint is present in our API to avoid duplicated code and more convoluted application logic in StudentAssessmentCollection and CourseAssessmentCollection. When requesting a GET from AssessmentCollection, each item will carry a `self` link pointing to its related CourseAssessmentItem.
 
-To "move" between the three different branches of the API, the `students-all`, `courses-all` and `assessments-all` are used. These will point to StudentCollection, CourseCollection and AssessmentCollection respectively. The former two will point to each other, and to the latter, which will then point to both of them.
+To "move" between the three different branches of the API, the `students-all`, `courses-all` and `assessments-all` are
+used. These will point to StudentCollection, CourseCollection and AssessmentCollection respectively. The former two will
+point to each other, and to the latter, which will then point to both of them.
 
+The ProfilePictureItem at the top of the image can be reached from the corresponding StudentItem by following
+the `propic` hypermedia link. The The ProfilePictureItem then exposes the `student` link, with the same purpose as in
+StudentAssessmentCollection.
 
 
 ---
@@ -141,6 +146,9 @@ In the API, some custom link-relations were needed. We then introduced a namespa
 - student, course: These links point to the related student or course of any AssessmentCollection or AssessmentItem, be
   it in the Student or Course branch. The use of these custom links stems once more from our specific API structure
 - delete: A utility link for expressing deletion of the current resource.
+- propic: Link pointing from a StudenItem to the corresponding ProfilePictureItem. This is needed because of our
+  specific API structure.
+
   </br>
   Connectedness is achieved in our API by exposing links between the three main branches through students-all,
   courses-all and assessments-all. Then, links are exposed for moving "up and down" through each chain from the main
