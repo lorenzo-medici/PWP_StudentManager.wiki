@@ -157,5 +157,5 @@ In the API, some custom link-relations were needed. We then introduced a namespa
 |:------: |:----------:|:----------------:|
 |Meeting and hypermedia diagram|All|1h| 
 |Hypermedia implementation, testing and wiki|Lorenzo Medici|2h| 
-|||| 
+|Documentation|Alessandro Nardi|4h| 
 |||| 
