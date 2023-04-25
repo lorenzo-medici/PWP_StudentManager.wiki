@@ -241,6 +241,6 @@ Provide a diagram that shows how the service communicates with other parts in th
 |:---------------------------------------------------------------:|:--------------:|:------------------:|
 |                            Meetings                             |      All       |         1h         | 
 | Implementation and documentation of ProfilePictureItem resource | Lorenzo Medici |        1.5h        | 
-|          Implementation of auxiliary service                    | Lorenzo Medici |        1.5h        |
+|          Implementation of auxiliary service                    | Lorenzo Medici |         2h         |
 |                                                                 |                |                    | 
 |                                                                 |                |                    | 
