@@ -174,7 +174,64 @@ The diagram below includes all possible screens, but not all possible paths: fro
 
 ---
 
-:pencil2: *Implement your client and include a few screenshots of the final version of the client to show that meets the requirements*
+Main Menu: 
+
+```
+Current node: /api/
+Please, choose one of the following actions:
+[1] The collection of all students
+[2] The collection of all courses
+[3] The collection of all assessments
+[4] Generate student's ID card
+[5] Exit client
+Enter number in range [1-5]: 
+```
+
+
+Querying Information of student with ID 1:
+
+```
+Please input the student ID: 1
+
+student_id: 1
+first_name: Draco
+last_name: Malfoy
+date_of_birth: 1980-06-05
+ssn: 050680-6367
+assessments:
+  1:
+
+    course_id: 1
+    student_id: 1
+    grade: 5
+    date: 1993-02-08
+  2:
+
+    course_id: 2
+    student_id: 1
+    grade: 4
+    date: 1993-02-17
+
+Current node: /api/students/1/
+Please, choose one of the following actions:
+[1] self
+[2] profile
+[3] Modify a student
+[4] Delete a student
+[5] collection
+[6] The collection of all assessments
+[7] Get all the assessments of a student
+[8] studman:propic
+[9] The collection of all students
+[10] The collection of all courses
+[11] Generate student's ID card
+[12] Exit client
+Enter number in range [1-12]: 
+```
+
+Displaying selected user's profile picture (option 8 above):
+
+![](https://github.com/lorenzo-medici/PWP_StudentManager/blob/main/uploads/SS1.png?raw=true)
 
 ---
 
