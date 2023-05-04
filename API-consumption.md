@@ -109,7 +109,7 @@ Draw a diagram of the client layout. Students can use any software they want to 
 
 Since in our team there is no member with meaningful GUI design and development experience, we opted for a mostly CLI based application instead. Here, the options are displayed in the format `[i] <description>`, where `i` is the number the user has to type to choose that menu option. As an example, to generate an ID card, the user selects the "Generate ID Card" option, which will trigger a query to our auxiliary service. The application will then print the payload and status code of the sent request. The application does contain graphical elements, as it also opens a graphical window showing profile pictures and ID cards when they are generated. 
 
-Main Menu:
+Single menus are presented as such (for example, the Main Menu):
 ```
 Current node: /api/
 Please, choose one of the following actions:
@@ -143,38 +143,7 @@ The diagram below includes all possible screens, but not all possible paths: fro
 
 ![](https://github.com/lorenzo-medici/PWP_StudentManager/blob/main/uploads/SCREENS.png?raw=true)
 
-## Client implementation
-
-<details>
-<summary>
-:computer:&nbsp;&nbsp;&nbsp;&nbsp; <strong>TODO: SOFTWARE TO DELIVER IN THIS SECTION</strong>
-</summary>
-
-<bloquote>
-<strong>The code repository must contain: </strong>
-<ol>
-	<li>The source code for the client application.&nbsp;</li>
-	<li>External libraries. You can also report them in the <a href="doc/README.md">README.md</a> if the libraries are very big or need to be installed.</li>
-	<li>The code for testing the application (if it exists).</li>
-	<li>We recommend to include a set of scripts to run your application and tests (if they exist).</li>
-	<li>A <a href="doc/README.md">README.md</a> file containing:
-		<ul>
-			<li>Dependencies (external libraries)</li>
-			<li>How to setup/install the client</li>
-			<li>How to configure and run the client</li>
-			<li>How to run the different tests of your client (if you have implemented unit testing)</li>
-		</ul>
-	</li>
-</ol>
-<strong>NOTE: Your code MUST be clearly documented. </strong>For each public method/function you must provide: a short description of the method, input parameters, output parameters, exceptions (when the application can fail and how to handle such fail). Check Exercise 4 for examples on how to document the code.
-<strong> addition, should be clear which is the code you have implemented yourself and which is the code that you have borrowed from other sources.</strong>
-</bloquote>
-
-</details>
-
----
-
-Main Menu: 
+When the client is launched, the Main Menu is presented to the user: 
 
 ```
 Current node: /api/
@@ -188,7 +157,7 @@ Enter number in range [1-5]:
 ```
 
 
-Querying Information of student with ID 1:
+If the user wants to query information about a student from the collection of all students (option 1 above, then appropriate option from the collection), they will be presented with the following prompt, and output for the picked student (in this case with student ID 1):
 
 ```
 Please input the student ID: 1
@@ -229,9 +198,42 @@ Please, choose one of the following actions:
 Enter number in range [1-12]: 
 ```
 
-Displaying selected user's profile picture (option 8 above):
+If the user picks option 8 from the menu above, the following window will be opened, displaying the user's profile picture:
 
 ![](https://github.com/lorenzo-medici/PWP_StudentManager/blob/main/uploads/SS1.png?raw=true)
+
+
+## Client implementation
+
+<details>
+<summary>
+:computer:&nbsp;&nbsp;&nbsp;&nbsp; <strong>TODO: SOFTWARE TO DELIVER IN THIS SECTION</strong>
+</summary>
+
+<bloquote>
+<strong>The code repository must contain: </strong>
+<ol>
+	<li>The source code for the client application.&nbsp;</li>
+	<li>External libraries. You can also report them in the <a href="doc/README.md">README.md</a> if the libraries are very big or need to be installed.</li>
+	<li>The code for testing the application (if it exists).</li>
+	<li>We recommend to include a set of scripts to run your application and tests (if they exist).</li>
+	<li>A <a href="doc/README.md">README.md</a> file containing:
+		<ul>
+			<li>Dependencies (external libraries)</li>
+			<li>How to setup/install the client</li>
+			<li>How to configure and run the client</li>
+			<li>How to run the different tests of your client (if you have implemented unit testing)</li>
+		</ul>
+	</li>
+</ol>
+<strong>NOTE: Your code MUST be clearly documented. </strong>For each public method/function you must provide: a short description of the method, input parameters, output parameters, exceptions (when the application can fail and how to handle such fail). Check Exercise 4 for examples on how to document the code.
+<strong> addition, should be clear which is the code you have implemented yourself and which is the code that you have borrowed from other sources.</strong>
+</bloquote>
+
+</details>
+
+---
+
 
 ---
 
@@ -258,7 +260,7 @@ You must provide a description of the service. You must clarify which are the go
 
 The main goal of our auxiliary service is to generate and return a given student's ID card graphics that then would be printed on their card. This stylish student ID card comprises of the student's full name, date of birth, student ID number and their profile photo overlaid on a nice graphic. This auxiliary service is used by our client (the end user being the ID Card Provider) and it depends on our API to access all the required data to compile the card. Below is an example ID card as seen by the ID Card Provider when the client opens the generated image file in a preview window, allowing the user to view, adjust and export the file. This Auxiliary service also implements error handling and will return appropriate error messages reflecting the reason for why it failed to generate an ID card.
 
-![](https://github.com/lorenzo-medici/PWP_StudentManager/blob/main/uploads/ID.png?raw=true)
+![](https://github.com/lorenzo-medici/PWP_StudentManager/blob/main/uploads/ID.jpeg?raw=true)
 
 ---
 
