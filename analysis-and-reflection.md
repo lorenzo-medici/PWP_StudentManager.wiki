@@ -187,7 +187,3 @@ provides.
 |                       **Task**                       | **Student** | **Estimated time** |
 |:----------------------------------------------------:|:-----------:|:------------------:|
 | Meeting, discussion and writing of wiki page content |     All     |        1.5h        | 
-|                                                      |             |                    | 
-|                                                      |             |                    | 
-|                                                      |             |                    | 
-|                                                      |             |                    | 

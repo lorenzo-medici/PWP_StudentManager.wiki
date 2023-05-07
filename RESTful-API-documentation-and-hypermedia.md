@@ -161,9 +161,8 @@ In the API, some custom link-relations were needed. We then introduced a namespa
 ---
 
 ## Resources allocation
-|**Task** | **Student**|**Estimated time**|
-|:------: |:----------:|:----------------:|
-|Meeting and hypermedia diagram|All|1h| 
-|Hypermedia implementation, testing and wiki|Lorenzo Medici|2h| 
-|Documentation|Alessandro Nardi|4h| 
-|||| 
+|                  **Task**                   |   **Student**    | **Estimated time** |
+|:-------------------------------------------:|:----------------:|:------------------:|
+|       Meeting and hypermedia diagram        |       All        |         1h         | 
+| Hypermedia implementation, testing and wiki |  Lorenzo Medici  |         2h         | 
+|          Hypermedia documentation           | Alessandro Nardi |         4h         | 

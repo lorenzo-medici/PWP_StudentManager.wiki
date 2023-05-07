@@ -279,15 +279,15 @@ Since the admin keys would be more powerful and sensitive, such methods of distr
 ---
 
 ## Resources allocation
-|             **Task**             |  **Student**   | **Estimated time** |
-|:--------------------------------:|:--------------:|:------------------:|
-|             Meetings             |      all       |         4h         | 
-| Implementing Assessment Resource |  Daniel Szabo  |         6h         | 
-|     Fixing Project Structure     | Lorenzo Medici |         1h         | 
-|         Wiki and README          | Lorenzo Medici |         1h         |
-|  Coverage, Pylint, code quality  | Lorenzo Medici |         2h         |
-|     Caching, Authentication      | Lorenzo Medici |         2h         |
-| Course collection Implementation | Pranav         |         5h         | 
-| Student Collection Implementation| Alessandro     |         5h         | 
+|             **Task**              |   **Student**    | **Estimated time** |
+|:---------------------------------:|:----------------:|:------------------:|
+|             Meetings              |       All        |         4h         | 
+| Implementing Assessment Resource  |   Daniel Szabo   |         6h         | 
+|     Fixing Project Structure      |  Lorenzo Medici  |         1h         | 
+|          Wiki and README          |  Lorenzo Medici  |         1h         |
+|  Coverage, Pylint, code quality   |  Lorenzo Medici  |         2h         |
+|      Caching, Authentication      |  Lorenzo Medici  |         2h         |
+| Course collection Implementation  | Pranav Bahulekar |         5h         | 
+| Student Collection Implementation | Alessandro Nardi |         5h         | 
 
 

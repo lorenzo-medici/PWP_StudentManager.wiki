@@ -323,7 +323,7 @@ Provide a diagram that shows how the service communicates with other parts in th
 |:---------------------------------------------------------------:|:--------------:|:------------------:|
 |                            Meetings                             |      All       |         1h         | 
 | Implementation and documentation of ProfilePictureItem resource | Lorenzo Medici |        1.5h        | 
-|          Implementation of auxiliary service                    | Lorenzo Medici |         2h         |
-|                    Implementation of API client                 | Lorenzo Medici |         7h         | 
-|            Writing Wiki for Client                              |  Daniel Szabo  |         4h         | 
-|            Writing Wiki for Auxiliary Service                   |  Daniel Szabo  |         3h         | 
+|               Implementation of auxiliary service               | Lorenzo Medici |         2h         |
+|                  Implementation of API client                   | Lorenzo Medici |         7h         | 
+|                     Writing Wiki for Client                     |  Daniel Szabo  |         4h         | 
+|               Writing Wiki for Auxiliary Service                |  Daniel Szabo  |         3h         | 

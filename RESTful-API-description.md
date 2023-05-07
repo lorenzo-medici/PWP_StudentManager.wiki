@@ -150,11 +150,9 @@ With the definition of HAL, a simple and practical example of HATEOAS and public
 
 
 ## Resources allocation
-|**Task** | **Student**|**Estimated time**|
-|:------: |:----------:|:----------------:|
-|Repo and Wiki setup|Lorenzo Medici|0.5h| 
-|Writing the description|Lorenzo Medici|1h| 
-|Related Work section|Daniel Szabo|1h| 
-|||| 
-|||| 
-|||| 
+|        **Task**         |  **Student**   | **Estimated time** |
+|:-----------------------:|:--------------:|:------------------:|
+|        Meetings         |      All       |         1h         |
+|   Repo and Wiki setup   | Lorenzo Medici |        0.5h        | 
+| Writing the description | Lorenzo Medici |         1h         | 
+|  Related Work section   |  Daniel Szabo  |         1h         | 

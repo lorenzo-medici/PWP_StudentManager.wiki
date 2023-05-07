@@ -160,9 +160,8 @@ The database stores a collection of students, a collection of grades, and a coll
 ## Resources allocation 
 |             **Task**              |   **Student**    | **Estimated time** |
 |:---------------------------------:|:----------------:|:------------------:|
-|        Meeting and diagram        |       All        |        1.5h        | 
+|       Meetings and diagram        |       All        |        1.5h        | 
 | Models implementation and testing |  Lorenzo Medici  |         2h         | 
 |  Database Initialisation Script   |   Daniel Szabo   |         2h         | 
 |           Documentation           | Alessandro Nardi |       45 min       | 
 |           Documentation           | Pranav Bahulekar |       45 min       | 
-|||| 
