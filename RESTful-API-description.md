@@ -155,4 +155,5 @@ With the definition of HAL, a simple and practical example of HATEOAS and public
 |        Meetings         |      All       |         1h         |
 |   Repo and Wiki setup   | Lorenzo Medici |        0.5h        | 
 | Writing the description | Lorenzo Medici |         1h         | 
+| API usage and relations | Pranav Bahulekar |         1h        | 
 |  Related Work section   |  Daniel Szabo  |         1h         | 
