@@ -165,4 +165,5 @@ In the API, some custom link-relations were needed. We then introduced a namespa
 |:-------------------------------------------:|:----------------:|:------------------:|
 |       Meeting and hypermedia diagram        |       All        |         1h         | 
 | Hypermedia implementation, testing and wiki |  Lorenzo Medici  |         2h         | 
-|          Hypermedia documentation           | Alessandro Nardi |         4h         | 
+|          Hypermedia documentation           | Alessandro Nardi |         4h         |
+|          Resource Relations Documentation          | Pranav Bahulekar |         3h         |  
